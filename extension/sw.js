@@ -1,4 +1,4 @@
-/* 保存の依頼と、保存済みかどうかの問い合わせを、保存用の拡張機能 Media Saver for Eagle に渡す。
+/* 保存の依頼と、保存済みかどうかの問い合わせを、保存用の拡張機能 Save from X and pixiv to Eagle に渡す。
    ダウンロード、記録、Eagle への登録は、そちらが行う。番号は、そちらの manifest.json の key で固定されている */
 const SAVER = 'hoidebplbaamidgjpjodfficoefdcolf';
 chrome.runtime.onConnect.addListener(page => {

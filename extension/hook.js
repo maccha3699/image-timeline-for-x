@@ -1,5 +1,5 @@
 /* X のページが自分で受け取った、ホームのタイムラインとリストのデータの写しを viewer.js に渡す。X への通信は増やさない。
-   自作の別の拡張機能(Media Saver for Eagle)から写し、タイムラインだけに絞った。イベントの名前は、Media Saver for Eagle と分ける */
+   自作の別の拡張機能(Save from X and pixiv to Eagle)から写し、タイムラインだけに絞った。イベントの名前は、Save from X and pixiv to Eagle と分ける */
 (() => {
   const HAS = /home_timeline_urt|"tweets_timeline"/, api = u => /\/graphql\/[^?]*Timeline/.test(u) && !/\/User[^/]*(\?|$)/.test(u);
   const tell = d => document.dispatchEvent(new CustomEvent('xtv:data', {detail: JSON.stringify(d)}));
