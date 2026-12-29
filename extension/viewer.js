@@ -229,12 +229,17 @@
     /* X の要素に重ならないよう、X のメニューかサイドバーの中に挿入する。どちらにも挿入できないときだけ、何もない場所に固定表示する */
     const c = tabs()[0].closest('[role="tablist"]').getBoundingClientRect(), size = innerWidth + 'x' + innerHeight, L = under(c, size), R = L ? null : below(c); seat = L && size;
     entry.classList.toggle('mini', !!L && L.post.width < 120);
-    if (L) { if (L.at.nextElementSibling !== entry) L.at.after(entry); spot(`margin:2px 0 0 ${Math.max(0, Math.round(L.post.left - L.at.parentElement.getBoundingClientRect().left + (L.post.width < 120 ? (L.post.width - 44) / 2 : 0)))}px`); }
+    if (L) { if (L.at.nextElementSibling !== entry) L.at.after(entry); spot(`position:relative;left:${shift}px;margin:2px 0 0`); align(L.post); }
     else if (R) { if (R.previousElementSibling !== entry) R.before(entry); spot('margin:4px 0 12px'); }
     else { if (entry.parentElement !== document.body) document.body.append(entry); spot(innerWidth - c.right > 220 ? `position:fixed;z-index:1;top:12px;left:${c.right + 62}px` : 'position:fixed;z-index:1;right:16px;bottom:88px'); }
   }
   /* 左メニューの「ポストする」ボタンの下。次のボタンとの間に空きがあるときだけ使う。挿入後は、ウィンドウの大きさが変わるまで判定し直さない */
-  let seat = '';
+  let seat = '', shift = 0;
+  /* X の画面構成はアカウントによって違い、子要素のそろえ方も違う。挿入した後の位置を測り、「ポストする」との差だけ動かす。幅が狭いときは中心、広いときは左端をそろえる */
+  function align(p) {
+    const b = entry.shadowRoot.querySelector('button').getBoundingClientRect(), d = p.width < 120 ? p.left + p.width / 2 - b.left - b.width / 2 : p.left - b.left;
+    if (b.width && Math.abs(d) >= .5) { shift += d; entry.style.left = shift + 'px'; }
+  }
   function under(c, size) {
     const post = [...document.querySelectorAll('[data-testid="SideNav_NewTweet_Button"],a[href="/compose/post"]')].find(e => { const r = e.getBoundingClientRect(); return r.width && r.height < 80 && r.right <= c.left + 8; }); if (!post) return null; let at = post; while (at.parentElement && [...at.parentElement.children].filter(e => e !== entry).length === 1) at = at.parentElement;
     const p = post.getBoundingClientRect(), hit = {at, post: p}; if (at.nextElementSibling === entry && seat === size) return hit;

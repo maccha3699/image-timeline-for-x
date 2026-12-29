@@ -35,7 +35,7 @@ X（旧 Twitter）のホームタイムラインに含まれる画像と動画�
 
 動作環境は Google Chrome 123 以降です。表示言語は日本語、英語、簡体字中国語で、設定画面で選択できます。Chrome ウェブストアでは配布していません。自動更新には対応していません。
 
-1. [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) から `image-timeline-for-x-1.2.1.zip` をダウンロードします。
+1. [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) から `image-timeline-for-x-1.2.2.zip` をダウンロードします。
 2. ZIP ファイルを任意のフォルダーに展開します。Chrome はこのフォルダーを参照し続けるため、インストール後も削除しないでください。
 3. Chrome で `chrome://extensions` を開き、「デベロッパー モード」を有効にします。
 4. 「パッケージ化されていない拡張機能を読み込む」をクリックし、手順2のフォルダーを選択します。
@@ -114,7 +114,7 @@ Chrome のツールバーにある拡張機能のアイコンをクリックす�
 - Service Worker と設定画面の通信は、`manifest.json` の Content Security Policy（`connect-src 'none'`）で禁止しています。コンテンツスクリプトには、この制限は適用されません。
 - `node scripts/check.mjs` は、権限、対象サイト、通信 API と動的コード実行の使用、Cookie などへの参照、ファイル構成を静的に検査します。正規表現によるパターン検査であり、脆弱性がないことを証明するものではありません。
 - `node scripts/build.mjs` は再現可能ビルドに対応しています。同じソースコードから生成した ZIP ファイルの SHA-256 は、Releases の `SHA256SUMS` と一致します。実行には Node.js 22.15 以降が必要です。
-- Releases の ZIP ファイルには、GitHub Artifact Attestations によるビルド来歴の証明を付けています。`gh attestation verify image-timeline-for-x-1.2.1.zip -R maccha3699/image-timeline-for-x` で検証できます。
+- Releases の ZIP ファイルには、GitHub Artifact Attestations によるビルド来歴の証明を付けています。`gh attestation verify image-timeline-for-x-1.2.2.zip -R maccha3699/image-timeline-for-x` で検証できます。
 - プッシュとプルリクエストごとに、静的検査、単体テスト、CodeQL を GitHub Actions で実行します。
 
 ## ライセンス
