@@ -1,4 +1,4 @@
-/* ホームのタイムラインの上に、画像だけの一覧を重ねる。押すと、X の投稿の詳細へ移る。戻ると、同じ位置から続けて見られる。
+/* ホームのタイムラインの上に、画像と動画の一覧を重ねる。押すと、X の投稿の詳細へ移る。戻ると、同じ位置から続けて見られる。
    並べ方や出すものは、拡張機能の設定(settings.html)で変える。
    x.com は innerHTML を禁じているので、要素は el() で作る */
 (() => {
@@ -73,7 +73,7 @@
 .h{flex:none;display:flex;align-items:center;height:44px;padding:0 6px;border-bottom:1px solid rgb(255 255 255/.2)}.x{display:flex;align-items:center;gap:5px;height:32px;padding:0 14px 0 10px;border-radius:99px;background:var(--ac);color:var(--on);font-size:13px;font-weight:700;flex:none}.x:hover{filter:brightness(1.1)}.x svg{width:16px;height:16px}.t button:hover{background:rgb(231 233 234/.12)}
 .t{display:flex;align-self:stretch;margin-left:6px;overflow-x:auto;scrollbar-width:none}.t button{position:relative;padding:0 14px;color:#8b98a5;font-weight:500;white-space:nowrap}.t .on{color:#e7e9ea;font-weight:700}.t .on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px;background:var(--ac)}
 .s{flex:1;min-height:0;overflow:hidden scroll;overscroll-behavior:contain;padding:5px;scrollbar-color:#555 #000;outline:0}.w{position:relative}
-.p{position:absolute;left:0;top:0;overflow:hidden;container-type:size;background:#16181c}.l{position:absolute;inset:0;display:block}.l:focus-visible{outline-offset:-3px}.l img{width:100%;height:100%;object-fit:cover;display:block}.hit{opacity:.45;transition:opacity .15s .12s}
+.p{position:absolute;left:0;top:0;overflow:hidden;container-type:size;background:#16181c}.l{position:absolute;inset:0;display:block}.l:focus-visible{outline-offset:-3px}.l img,.l video{width:100%;height:100%;object-fit:cover;display:block}.l video{position:absolute;inset:0;opacity:0;transition:opacity .2s}.l video.on{opacity:1}.hit{opacity:.45;transition:opacity .15s .12s}
 .p.same::after{content:"";position:absolute;inset:0;border:2px solid rgb(255 255 255/.8);pointer-events:none}
 .i{padding:0 2px 6px;color:#fff;font-size:13px;line-height:18px}.p:not(.al):not(:hover):not(:has(:focus-visible)):not(.cur) .i{display:none}.i p{margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.al:not(:hover):not(.cur) .i p{-webkit-line-clamp:1}
 .u{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;color:#fff;text-decoration:none;pointer-events:auto}.u img{width:24px;height:24px;border-radius:50%;flex:none}.u b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.u:hover b{text-decoration:underline}
@@ -93,13 +93,13 @@
   const busy = new Set(), failed = new Set(), shown = () => ui && !ui.v.classList.contains('off');
   function open() {
     if (ui || !XTSave.alive()) return; const s = el('div', 's'), w = el('div', 'w'), m = el('div', 'm'), t = el('div', 't'), o = el('div', 'o'); s.tabIndex = -1; o.hidden = true; o.setAttribute('role', 'status'); const v = el('div', 'v', el('div', 'h', btn('x', `${msg('close')} (Esc)`, shut, icon(PATH.back, 2.6), msg('close')), t), s, o); s.append(w, m); v.setAttribute('role', 'region'); v.setAttribute('aria-label', msg('region'));
-    ui = {v, s, w, m, t, o, host: layer('viewer', CSS, v), on: new Map(), L: [], pos: [], from: scrollY, items: [], tab: '', pulls: 0, off: new AbortController()}; paint(v); document.body.append(ui.host);
+    ui = {v, s, w, m, t, o, host: layer('viewer', CSS, v), on: new Map(), L: [], pos: [], from: scrollY, items: [], tab: '', pulls: 0, off: new AbortController(), eye: new IntersectionObserver(L => L.forEach(x => x.isIntersecting ? start(x.target) : stop(x.target)), {root: s, rootMargin: '-10% 0px'})}; paint(v); document.body.append(ui.host);
     const on = (n, f, c) => addEventListener(n, f, {signal: ui.off.signal, capture: c}); s.onpointermove = e => { if (e.movementX || e.movementY) bare(); }; s.onscroll = () => { fill(); ui.pulls = 0; more(); }; on('resize', () => shown() ? wide() : ui.stale = true); wide(); on('visibilitychange', () => { if (shown()) more(); }, true); on('keydown', keys, true); on('keyup', stay, true); on('keypress', stay, true); quiet(true); sort(); head(); redraw(); s.focus(); XTSave.ready().then(on => ui?.v.classList.toggle('nosave', !on));
   }
   /* 幅は、窓の大きさが変わったときだけ測り直す。詳細の画面でページのスクロールバーが消えても、並びと位置を変えないため */
   const wide = () => { ui.stale = false; ui.v.style.width = document.documentElement.clientWidth + 'px'; hold(lay); };
   /* 閉じると、X のタイムラインを開く前の位置に戻す */
-  function shut() { if (!ui) return; const y = ui.from; ui.off.abort(); ui.host.remove(); ui = null; quiet(false); if (HOME.test(location.pathname)) scrollTo(0, y); }
+  function shut() { if (!ui) return; const y = ui.from; halt(); ui.eye.disconnect(); ui.off.abort(); ui.host.remove(); ui = null; quiet(false); if (HOME.test(location.pathname)) scrollTo(0, y); }
   /* 開いている間は、X のキー操作(L でいいねなど)が裏で働かないようにする */
   const stay = e => { if (shown() && !e.ctrlKey && !e.metaKey && !e.altKey) e.stopImmediatePropagation(); };
   function keys(e) { if (!shown() || e.ctrlKey || e.metaKey || e.altKey) return; e.stopImmediatePropagation(); if (e.key === 'Escape') { e.preventDefault(); shut(); } else if (HOME.test(location.pathname)) typed(e); }
@@ -125,7 +125,7 @@
   function tile(x) {
     const {p, m} = x, i = el('img'), path = `/${p.user.screen}/status/${p.id}`, a = link('l', path, true, i), c = el('div', 'c'), d = btn('d', '', e => { e.preventDefault(); save(x); }); i.alt = ''; i.draggable = false; i.decoding = 'async'; a.setAttribute('aria-label', msg('postOf', p.user.name));
     const many = p.media.length > 1, post = S.unit === 'post', time = m.video ? m.ms ? `${Math.floor(m.ms / 60000)}:${String(Math.round(m.ms / 1000) % 60).padStart(2, '0')}` : 'GIF' : '', n = [many && post ? icon(PATH.stack) : null, many ? post ? full(p.media.length) : S.no ? `${m.n}/${p.media.length}` : null : null, m.video ? icon(PATH.play) : null, time || null].filter(Boolean);
-    const e = el('div', 'p' + (S.info === 'always' ? ' al' : '') + (x.rest ? ' rest' : ''), a, el('div', 'f', S.info === 'always' ? info(p) : null, c), n.length ? el('div', 'n', ...n) : null, d); e.i = i; e.d = d; e.dataset.post = p.id; e.dataset.id = x.id; e.classList.toggle('cur', !!ui.kb && ui.cur === x.id);
+    const e = el('div', 'p' + (S.info === 'always' ? ' al' : '') + (x.rest ? ' rest' : ''), a, el('div', 'f', S.info === 'always' ? info(p) : null, c), n.length ? el('div', 'n', ...n) : null, d); e.x = x; e.i = i; e.d = d; e.dataset.post = p.id; e.dataset.id = x.id; e.classList.toggle('cur', !!ui.kb && ui.cur === x.id);
     /* 乗せたら、投稿者と本文を出し、同じ投稿の画像を枠で示す。200ミリ秒とどまったら、X に投稿を先に読み込ませる */
     let w = 0; const same = on => { const L = [...ui.on.values()].filter(t => t.dataset.post === p.id); if (L.length > 1 || !on) L.forEach(t => t.classList.toggle('same', on)); }, into = () => { if (!ui.kb) ui.cur = x.id; if (S.info === 'hover' && !e.querySelector('.i')) c.before(info(p)); same(true); clearTimeout(w); if (S.early) w = setTimeout(near, 200, path); }, out = () => { clearTimeout(w); if (!ui) return; if (!ui.kb && ui.cur === x.id) ui.cur = ''; same(false); };
     e.c = c; counts(e, p); e.onpointerenter = into; e.onpointerleave = out; e.addEventListener('focusin', into); e.addEventListener('focusout', out); a.onpointerdown = b => { if (!b.button) near(path); }; mark(e, x); return e;
@@ -178,11 +178,23 @@
   XTSave.subs.add(marks);
   function save(x) { if (ui?.v.classList.contains('nosave') || busy.has(x.id) || x.M.every(m => XTSave.has(x.p, m))) return; busy.add(x.id); failed.delete(x.id); marks(); XTSave.save(x.p, x.M, (n, why) => { busy.delete(x.id); if (why) { failed.add(x.id); if (ui) say(msg('saveFailed', why)); } marks(); }); }
 
+  /* ---------- 動画の自動再生。画面内にある動画だけを、音声なしで、先頭30秒までくり返し再生する ---------- */
+  const CLIP = 30, playable = e => S.play && !!e.x.m.clips?.length;
+  function start(e) {
+    if (e.v || !shown() || !HOME.test(location.pathname) || !e.isConnected) return; const v = e.v = el('video'), need = Math.min(e.offsetWidth, e.offsetHeight) * devicePixelRatio * .7, L = e.x.m.clips.filter(c => c[0] <= 360 || e.x.m.clips.length === 1);
+    /* 表示サイズに足りる画質のうち、最も低いものを使う。短辺360pxを上限にする */
+    Object.assign(v, {muted: true, loop: true, playsInline: true, disablePictureInPicture: true, src: (L.find(c => c[0] >= need) || L.at(-1) || e.x.m.clips[0])[1]}); v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.ontimeupdate = () => { if (v.currentTime > CLIP) v.currentTime = 0; }; v.onplaying = () => v.classList.add('on'); e.i.after(v); v.play().catch(() => {});
+  }
+  /* 読み込みも中断するため、src を外してから要素を削除する */
+  function stop(e) { const v = e.v; if (!v) return; e.v = null; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+  const halt = () => ui?.on.forEach(stop), watch = () => { if (!ui) return; ui.eye.disconnect(); ui.on.forEach(e => { if (playable(e)) ui.eye.observe(e); else stop(e); }); };
+  const drop = e => { ui.eye.unobserve(e); stop(e); e.remove(); };
+
   /* 見えている範囲と、上下1画面分だけを置く */
   function fill() {
     const {s, w, L, pos, on} = ui, a = s.scrollTop - s.clientHeight, b = s.scrollTop + s.clientHeight * 2, keep = new Set(), P = [];
-    pos.forEach(([x, y, c, d], k) => { if (y + d < a || y > b) return; const t = L[k]; keep.add(t.id); let e = on.get(t.id); if (!e) { e = tile(t); on.set(t.id, e); w.append(e); P.push(t.p); } e.style.transform = `translate(${x}px,${y}px)`; e.style.width = c + 'px'; e.style.height = d + 'px'; const u = src(t.m, c, d); if (e.i.src !== u && !e.i.src.includes('name=medium')) e.i.src = u; });
-    on.forEach((e, id) => { if (!keep.has(id)) { e.remove(); on.delete(id); } }); if (P.length) XTSave.ask(P);
+    pos.forEach(([x, y, c, d], k) => { if (y + d < a || y > b) return; const t = L[k]; keep.add(t.id); let e = on.get(t.id); if (!e) { e = tile(t); on.set(t.id, e); w.append(e); if (playable(e)) ui.eye.observe(e); P.push(t.p); } e.style.transform = `translate(${x}px,${y}px)`; e.style.width = c + 'px'; e.style.height = d + 'px'; const u = src(t.m, c, d); if (e.i.src !== u && !e.i.src.includes('name=medium')) e.i.src = u; });
+    on.forEach((e, id) => { if (!keep.has(id)) { drop(e); on.delete(id); } }); if (P.length) XTSave.ask(P);
   }
   function lay() { const {s, w, L} = ui, W = w.clientWidth; if (!W) return; let y; [ui.pos, y] = place(L.map(x => Math.max(.3, Math.min(x.m.w / x.m.h, 5))), W, S.size, S.shape, 8, L.map((x, i) => i > 0 && L[i - 1].p.id === x.p.id)); w.style.height = y + 'px'; fill(); }
   /* 並びが変わっても、画面の上端に見えている画像を同じ高さに保つ */
@@ -190,7 +202,7 @@
     const {s, L, pos} = ui, k = s.scrollTop > 10 ? pos.findIndex(p => p[1] + p[3] > s.scrollTop) : -1, a = L[k], gap = a && pos[k][1] - s.scrollTop; f(); if (!a) return;
     let n = ui.L.findIndex(x => x.id === a.id); if (n < 0) n = ui.L.findIndex(x => x.p.id === a.p.id); if (n >= 0) { s.scrollTop = ui.pos[n][1] - gap; fill(); }
   }
-  function redraw(all) { hold(() => { if (all) { ui.on.forEach(e => e.remove()); ui.on.clear(); } ui.L = list(); ui.by = new Map(ui.L.map(x => [x.id, x])); lay(); }); more(); }
+  function redraw(all) { hold(() => { if (all) { ui.on.forEach(drop); ui.on.clear(); } ui.L = list(); ui.by = new Map(ui.L.map(x => [x.id, x])); lay(); }); more(); }
   const fresh = () => { if (ui) redraw(true); };
 
   /* ---------- 続きの読み込み。裏にある X のページを一番下までスクロールし、X に読み込ませる ---------- */
@@ -222,11 +234,11 @@
   function route() {
     if (!XTSave.alive()) { clearInterval(timer); entry?.remove(); shut(); return; } if (early.length) sort(); button(); if (!ui) return;
     const at = HOME.test(location.pathname), was = shown(); if (!at) { if (was && !ui.leave) leave(); return; } quiet(true); ui.leave = 0; ui.hit?.classList.remove('hit'); ui.v.classList.remove('off'); head();
-    if (!was) { if (ui.stale) wide(); redraw(); XTSave.ask([...ui.on.keys()].map(id => ui.by.get(id)?.p).filter(Boolean), true); ui.s.focus({preventScroll: true}); }
+    if (!was) { if (ui.stale) wide(); redraw(); watch(); XTSave.ask([...ui.on.keys()].map(id => ui.by.get(id)?.p).filter(Boolean), true); ui.s.focus({preventScroll: true}); }
   }
   /* URL が変わってから X が詳細を描くまで、0.4〜0.5秒かかる。その間に裏のタイムラインが見えないよう、X がタブを消すまで一覧を残す。3秒たったら待たずに隠す */
   function leave() {
-    const me = ui, from = me.leave = performance.now(), wait = () => { if (ui !== me || me.leave !== from) return; if (!me.bar?.isConnected || !me.bar.getClientRects().length || performance.now() - from > 3000) { me.leave = 0; me.v.classList.add('off'); quiet(false); return; } document.hidden ? setTimeout(wait, 100) : requestAnimationFrame(wait); }; wait();
+    const me = ui, from = me.leave = performance.now(), wait = () => { if (ui !== me || me.leave !== from) return; if (!me.bar?.isConnected || !me.bar.getClientRects().length || performance.now() - from > 3000) { me.leave = 0; me.v.classList.add('off'); halt(); quiet(false); return; } document.hidden ? setTimeout(wait, 100) : requestAnimationFrame(wait); }; wait();
   }
   const timer = setInterval(route, 300); globalThis.navigation?.addEventListener('currententrychange', () => route()); addEventListener('popstate', () => setTimeout(route));
 })();

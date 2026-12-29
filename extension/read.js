@@ -6,8 +6,8 @@ const XTRead = (() => {
   const when = id => Number((BigInt(id) >> 22n) + 1288834974657n), un = t => t?.tweet || t;
   function media(m, i) {
     const [, base, ext] = str(m.media_url_https).match(/^(.+)\.(\w+)$/) || []; if (!base) return null;
-    const video = m.type !== 'photo', best = video && (m.video_info?.variants || []).filter(v => /mp4/.test(v.content_type ?? v.url) && v.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0]; if (video && !best) return null;
-    return {n: i + 1, key: str(m.media_key, m.id_str && `${{photo: 3, video: 7, animated_gif: 16}[m.type] || 0}_${m.id_str}`), type: str(m.type), ms: num(m.video_info?.duration_millis), video, w: num(m.original_info?.width) || 1, h: num(m.original_info?.height) || 1, base, ext: video ? 'mp4' : ext, form: ext, url: video ? best.url : `${base}?format=${ext}&name=orig`};
+    const video = m.type !== 'photo', all = video ? (m.video_info?.variants || []).filter(v => /mp4/.test(v.content_type ?? v.url) && v.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0)) : [], best = all[0]; if (video && !best) return null;
+    return {n: i + 1, key: str(m.media_key, m.id_str && `${{photo: 3, video: 7, animated_gif: 16}[m.type] || 0}_${m.id_str}`), type: str(m.type), ms: num(m.video_info?.duration_millis), video, w: num(m.original_info?.width) || 1, h: num(m.original_info?.height) || 1, base, ext: video ? 'mp4' : ext, form: ext, /* 画質の低い順の [短辺のピクセル数, URL] */ clips: all.map(v => [Math.min(...(v.url.match(/\/(\d+)x(\d+)\//)?.slice(1).map(Number) || [0])), v.url]).reverse(), url: video ? best.url : `${base}?format=${ext}&name=orig`};
   }
   function user(u) {
     if (!u) return null; const l = u.legacy || {};

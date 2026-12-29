@@ -3,7 +3,7 @@
     "message": "Image Timeline for X"
   },
   "description": {
-    "message": "Shows your X home timeline as an image-only grid. Unofficial extension."
+    "message": "Shows the images and videos in your X home timeline as a grid. Unofficial extension."
   },
   "settings": {
     "message": "Display settings"

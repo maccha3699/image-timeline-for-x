@@ -2,7 +2,7 @@
 
 [日本語](README.md) | [简体中文](README.zh-CN.md)
 
-A Chrome extension that displays the images in your X (formerly Twitter) home timeline as a full-screen list. Clicking an image opens the post's detail page, and the browser's Back button returns to the original scroll position in the list. The supported site is x.com on desktop. This is an unofficial extension and is not affiliated with X Corp.
+A Chrome extension that displays the images and videos in your X (formerly Twitter) home timeline as a full-screen list. Clicking an image opens the post's detail page, and the browser's Back button returns to the original scroll position in the list. The supported site is x.com on desktop. This is an unofficial extension and is not affiliated with X Corp.
 
 ![Image list screen](docs/preview.en.webp)
 
@@ -12,13 +12,14 @@ The screen shown is a sample. Images are provided by NASA, NASA/JPL, NASA/JPL-Ca
 
 ### Open the list
 
-- On the X home page, click "Images only" below the terms of service links in the right sidebar. At window widths where the right sidebar is not displayed, the button appears to the right of the timeline or at the bottom right of the screen.
+- On the X home page, click "Gallery view" below the terms of service links in the right sidebar. At window widths where the right sidebar is not displayed, the button appears to the right of the timeline or at the bottom right of the screen.
 - Use the tabs at the top of the list to switch between "For you", "Following", and Lists.
 
 ### View images
 
 - Subsequent posts are loaded automatically as you approach the end of the list.
-- Ads are not displayed. Videos are hidden by default and can be enabled in the settings.
+- Ads are not displayed. Videos are hidden by default. Turn on "Videos" in the settings to display them.
+- Videos on the screen play automatically without sound. The first 30 seconds are repeated, and videos that leave the screen stop.
 - For posts with multiple images, the image number is displayed at the top left of each image in the form `2/4`. In the "Rows" layout, the gap is 2 px between images of the same post and 8 px between images of different posts.
 - Hovering over an image displays the author's profile image, name, and post text. Clicking the profile image opens the author's profile page.
 
@@ -34,7 +35,7 @@ The screen shown is a sample. Images are provided by NASA, NASA/JPL, NASA/JPL-Ca
 
 Requires Google Chrome 123 or later. The display languages are Japanese, English, and Simplified Chinese, selectable in the settings. Not distributed on the Chrome Web Store. Automatic updates are not supported.
 
-1. Download `image-timeline-for-x-1.1.0.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases).
+1. Download `image-timeline-for-x-1.2.0.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases).
 2. Extract the ZIP file to any folder. Chrome keeps reading from this folder, so do not delete it after installation.
 3. Open `chrome://extensions` in Chrome and turn on "Developer mode".
 4. Click "Load unpacked" and select the folder from step 2.
@@ -65,7 +66,8 @@ Click the extension icon in the Chrome toolbar to display the settings.
 | Multi-image posts | Each image | "Each image" displays all images. "By post" displays the first image and the number of images. |
 | Author and text | On hover | When to display the author's profile image, name, and post text: "On hover", "Always", or "Never". |
 | Size | 300 px | Base row height for "Rows", and base column width for "Columns" and "Squares". Adjustable from 140 px to 640 px. |
-| Videos | Off | Includes video thumbnails in the list. |
+| Videos | Off | Includes videos and GIFs in the list. |
+| Autoplay videos (muted) | On | Plays videos on the screen without sound. When off, only the thumbnail and duration are displayed. |
 | Reposts | On | Includes images from reposted posts. |
 | Images in quoted posts | Off | For quote posts without images, includes the images of the quoted post. |
 | Like, Repost, Bookmark, Image number within a post | On | Selects each item to display on the images. |
@@ -98,6 +100,7 @@ Connections are made only to X's servers (x.com and twimg.com).
 | Condition | Request |
 | --- | --- |
 | Displaying the list | Images and profile images are fetched from `pbs.twimg.com`. |
+| Autoplaying videos | MP4 files of the videos on the screen are fetched from `video.twimg.com`. Among the versions with a short side of 360 px or less, the lowest one sufficient for the display size is selected. Fetching stops when a video leaves the screen. This can be disabled in the settings. |
 | Scrolling the list | The X page behind the list is scrolled to its end, and X's script fetches subsequent posts. |
 | Hovering over an image for 0.2 seconds or longer | `preloadRoute` of the page's router (TanStack Router) is called to fetch the post's data. This can be disabled in the settings. |
 | Like, repost, or bookmark | `click()` is called on the corresponding button on the X page. X's script sends the request. |
@@ -111,7 +114,7 @@ Connections are made only to X's servers (x.com and twimg.com).
 - The Content Security Policy (`connect-src 'none'`) in `manifest.json` prohibits network connections from the service worker and the settings page. This limit does not apply to content scripts.
 - `node scripts/check.mjs` statically checks the permissions, target site, use of network APIs and dynamic code execution, references to cookies and similar data, and file list. It is a pattern check based on regular expressions and does not prove the absence of vulnerabilities.
 - `node scripts/build.mjs` produces reproducible builds. The SHA-256 of a ZIP file built from the same source code matches `SHA256SUMS` in Releases. Node.js 22.15 or later is required.
-- The ZIP files in Releases have build provenance from GitHub Artifact Attestations. Verify it with `gh attestation verify image-timeline-for-x-1.1.0.zip -R maccha3699/image-timeline-for-x`.
+- The ZIP files in Releases have build provenance from GitHub Artifact Attestations. Verify it with `gh attestation verify image-timeline-for-x-1.2.0.zip -R maccha3699/image-timeline-for-x`.
 - Static checks, unit tests, and CodeQL run on GitHub Actions for every push and pull request.
 
 ## License

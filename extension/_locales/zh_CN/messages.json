@@ -3,7 +3,7 @@
     "message": "图片时间线 for X"
   },
   "description": {
-    "message": "将 X 的首页时间线显示为仅含图片的列表。非官方扩展程序。"
+    "message": "以列表显示 X 首页时间线中的图片和视频。非官方扩展程序。"
   },
   "settings": {
     "message": "显示设置"

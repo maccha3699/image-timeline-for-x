@@ -1,7 +1,7 @@
 :root { color-scheme: light dark; --fg: light-dark(#0f1419, #e7e9ea); --sub: light-dark(#536471, #8b98a5); --edge: light-dark(#cfd9de, #42474c); --on: light-dark(#e3eaee, #33373b); --ac: rgb(29 155 240); }
 * { box-sizing: border-box; margin: 0; }
 body { width: 340px; padding: 8px 16px 12px; background: light-dark(#fff, #16181c); color: var(--fg); font: 14px/20px "Segoe UI", Meiryo, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.r { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
+.r { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
 h2 { margin-top: 5px; padding-top: 8px; border-top: 1px solid var(--edge); font-size: 13px; color: var(--sub); }
 .g { display: flex; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; }
 .g label { position: relative; padding: 5px 10px; color: var(--sub); font-size: 13px; cursor: pointer; white-space: nowrap; }
