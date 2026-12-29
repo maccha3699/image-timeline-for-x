@@ -224,12 +224,26 @@
   const spot = css => { const [ac, on] = ['--ac', '--on'].map(k => entry.style.getPropertyValue(k)); entry.style.cssText = css; entry.style.setProperty('--ac', ac); entry.style.setProperty('--on', on); };
   function button() {
     if (!HOME.test(location.pathname) || !main() || !tabs().length) { entry?.remove(); return; }
-    entry ||= layer('entry', `:host{display:block}button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 10px;border-radius:99px;background:var(--ac);color:var(--on);font:700 13px/20px "Segoe UI",Meiryo,system-ui,sans-serif;white-space:nowrap}button:hover{filter:brightness(1.1)}svg{width:17px;height:17px}`, btn('', msg('open'), open, icon(PATH.grid), msg('open')));
+    entry ||= layer('entry', `:host{display:block}button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 10px;border-radius:99px;background:var(--ac);color:var(--on);font:700 13px/20px "Segoe UI",Meiryo,system-ui,sans-serif;white-space:nowrap}button:hover{filter:brightness(1.1)}svg{width:17px;height:17px}:host(.mini) button{width:44px;height:44px;padding:0;justify-content:center}:host(.mini) svg{width:22px;height:22px}:host(.mini) span{display:none}`, btn('', msg('open'), open, icon(PATH.grid), el('span', '', msg('open'))));
     if (!entry.isConnected || !entry.style.getPropertyValue('--ac')) again = 5; if (again > 0) { again--; paint(entry); } /* X が描き終わるまで、色を読み直す */
-    /* 右の欄の、利用規約などのリンクの下に置く。右の欄がないときは、中央の列の右の空いた所に置く */
-    const c = tabs()[0].closest('[role="tablist"]').getBoundingClientRect(), a = [...document.querySelectorAll('a[href*="/tos"]')].filter(a => a.offsetWidth && !a.closest('article')).pop(), nav = a?.closest('nav') || a?.parentElement, r = nav?.getBoundingClientRect();
-    if (r && r.left > c.right && r.bottom + 52 <= innerHeight) { if (nav.nextElementSibling !== entry) nav.after(entry); spot('margin-top:12px'); }
-    else { if (entry.parentElement !== document.body) document.body.append(entry); spot(innerWidth - c.right - 50 > 160 ? `position:fixed;z-index:2147481000;top:12px;left:${c.right + 62}px` : 'position:fixed;z-index:2147481000;right:16px;bottom:88px'); }
+    /* X の要素に重ならないよう、X のメニューかサイドバーの中に挿入する。どちらにも挿入できないときだけ、何もない場所に固定表示する */
+    const c = tabs()[0].closest('[role="tablist"]').getBoundingClientRect(), size = innerWidth + 'x' + innerHeight, L = under(c, size), R = L ? null : below(c); seat = L && size;
+    entry.classList.toggle('mini', !!L && L.post.width < 120);
+    if (L) { if (L.at.nextElementSibling !== entry) L.at.after(entry); spot(`margin:2px 0 0 ${Math.max(0, Math.round(L.post.left - L.at.parentElement.getBoundingClientRect().left + (L.post.width < 120 ? (L.post.width - 44) / 2 : 0)))}px`); }
+    else if (R) { if (R.previousElementSibling !== entry) R.before(entry); spot('margin:4px 0 12px'); }
+    else { if (entry.parentElement !== document.body) document.body.append(entry); spot(innerWidth - c.right > 220 ? `position:fixed;z-index:1;top:12px;left:${c.right + 62}px` : 'position:fixed;z-index:1;right:16px;bottom:88px'); }
+  }
+  /* 左メニューの「ポストする」ボタンの下。次のボタンとの間に空きがあるときだけ使う。挿入後は、ウィンドウの大きさが変わるまで判定し直さない */
+  let seat = '';
+  function under(c, size) {
+    const post = [...document.querySelectorAll('[data-testid="SideNav_NewTweet_Button"],a[href="/compose/post"]')].find(e => { const r = e.getBoundingClientRect(); return r.width && r.height < 80 && r.right <= c.left + 8; }); if (!post) return null; let at = post; while (at.parentElement && [...at.parentElement.children].filter(e => e !== entry).length === 1) at = at.parentElement;
+    const p = post.getBoundingClientRect(), hit = {at, post: p}; if (at.nextElementSibling === entry && seat === size) return hit;
+    const next = Math.min(innerHeight, ...[...document.querySelectorAll('a[href],button')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.left < c.left && r.top >= p.bottom).map(r => r.top)); return next - p.bottom >= (p.width < 120 ? 66 : 54) ? hit : null;
+  }
+  /* 右サイドバーの、検索欄の次の要素。検索欄は固定表示なので、その下端より下から始まる最初の要素を探す */
+  function below(c) {
+    const f = [...document.querySelectorAll('form[role="search"],[role="search"],input[role="combobox"]')].find(e => { const r = e.getBoundingClientRect(); return r.width && r.left >= c.right; }); if (!f) return null; const w = f.getBoundingClientRect();
+    for (let e = f; e.parentElement && e.parentElement !== document.body; e = e.parentElement) { const n = [...e.parentElement.children].filter(k => k !== entry && !k.contains(f)).find(k => { const r = k.getBoundingClientRect(); return r.height > 40 && r.left >= c.right && getComputedStyle(k).position !== 'fixed' && k.querySelector('a,button,h2,[role="heading"]'); }); if (n && n.getBoundingClientRect().width >= w.width * .8) return n; } return null;
   }
   function route() {
     if (!XTSave.alive()) { clearInterval(timer); entry?.remove(); shut(); return; } if (early.length) sort(); button(); if (!ui) return;
