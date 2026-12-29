@@ -1,11 +1,9 @@
-/* 変えるとすぐに保存され、開いている一覧にも反映される */
-document.documentElement.lang = chrome.i18n.getUILanguage(); document.title = chrome.i18n.getMessage('name');
-for (const e of document.querySelectorAll('[data-msg]')) e.textContent = chrome.i18n.getMessage(e.dataset.msg);
-for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', chrome.i18n.getMessage(e.dataset.label));
+/* 変更は即時に保存し、表示中の一覧にも反映する */
+const words = () => { document.documentElement.lang = XT_I18N.tag(); document.title = XT_I18N.msg('name'); for (const e of document.querySelectorAll('[data-msg]')) e.textContent = XT_I18N.msg(e.dataset.msg); for (const e of document.querySelectorAll('[data-label]')) e.setAttribute('aria-label', XT_I18N.msg(e.dataset.label)); };
 chrome.storage.local.get('settings').then(({settings}) => {
-  const S = {...XT_SETTINGS, ...settings};
-  for (const e of document.querySelectorAll('input')) {
+  const S = {...XT_SETTINGS, ...settings}; XT_I18N.set(S.lang); words();
+  for (const e of document.querySelectorAll('input,select')) {
     if (e.type === 'radio') e.checked = S[e.name] === e.value; else if (e.type === 'checkbox') e.checked = S[e.name]; else e.value = S[e.name];
-    e.addEventListener(e.type === 'range' ? 'input' : 'change', () => { S[e.name] = e.type === 'checkbox' ? e.checked : e.type === 'range' ? +e.value : e.value; chrome.storage.local.set({settings: S}); });
+    e.addEventListener(e.type === 'range' ? 'input' : 'change', () => { S[e.name] = e.type === 'checkbox' ? e.checked : e.type === 'range' ? +e.value : e.value; chrome.storage.local.set({settings: S}); if (e.name === 'lang') { XT_I18N.set(S.lang); words(); } });
   }
 });

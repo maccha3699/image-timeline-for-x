@@ -32,9 +32,9 @@ The screen shown is a sample. Images are provided by NASA, NASA/JPL, NASA/JPL-Ca
 
 ## Installation
 
-Requires Google Chrome 123 or later. The display languages are Japanese, English, and Simplified Chinese. Not distributed on the Chrome Web Store. Automatic updates are not supported.
+Requires Google Chrome 123 or later. The display languages are Japanese, English, and Simplified Chinese, selectable in the settings. Not distributed on the Chrome Web Store. Automatic updates are not supported.
 
-1. Download `image-timeline-for-x-1.0.2.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases).
+1. Download `image-timeline-for-x-1.1.0.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases).
 2. Extract the ZIP file to any folder. Chrome keeps reading from this folder, so do not delete it after installation.
 3. Open `chrome://extensions` in Chrome and turn on "Developer mode".
 4. Click "Load unpacked" and select the folder from step 2.
@@ -60,6 +60,7 @@ Click the extension icon in the Chrome toolbar to display the settings.
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| Language | Auto | Select "Auto (Chrome language)", "日本語", "English", or "简体中文". Changes are applied to open pages immediately. |
 | Layout | Rows | "Rows" gives the images in each row the same height. "Columns" gives all columns the same width. "Squares" crops images to squares. |
 | Multi-image posts | Each image | "Each image" displays all images. "By post" displays the first image and the number of images. |
 | Author and text | On hover | When to display the author's profile image, name, and post text: "On hover", "Always", or "Never". |
@@ -110,7 +111,7 @@ Connections are made only to X's servers (x.com and twimg.com).
 - The Content Security Policy (`connect-src 'none'`) in `manifest.json` prohibits network connections from the service worker and the settings page. This limit does not apply to content scripts.
 - `node scripts/check.mjs` statically checks the permissions, target site, use of network APIs and dynamic code execution, references to cookies and similar data, and file list. It is a pattern check based on regular expressions and does not prove the absence of vulnerabilities.
 - `node scripts/build.mjs` produces reproducible builds. The SHA-256 of a ZIP file built from the same source code matches `SHA256SUMS` in Releases. Node.js 22.15 or later is required.
-- The ZIP files in Releases have build provenance from GitHub Artifact Attestations. Verify it with `gh attestation verify image-timeline-for-x-1.0.2.zip -R maccha3699/image-timeline-for-x`.
+- The ZIP files in Releases have build provenance from GitHub Artifact Attestations. Verify it with `gh attestation verify image-timeline-for-x-1.1.0.zip -R maccha3699/image-timeline-for-x`.
 - Static checks, unit tests, and CodeQL run on GitHub Actions for every push and pull request.
 
 ## License

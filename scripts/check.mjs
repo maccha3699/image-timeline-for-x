@@ -3,12 +3,13 @@
 import {readFileSync, readdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'extension'), bad = [], fail = (f, why) => bad.push(`${f}: ${why}`), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const read = f => readFileSync(join(ROOT, f), 'utf8'), all = readdirSync(ROOT, {recursive: true, withFileTypes: true}).filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
 
 // 1. ファイルは、この一覧にあるものだけ
-const FILES = ['_locales/en/messages.json', '_locales/ja/messages.json', '_locales/zh_CN/messages.json', 'hook.js', 'icons/128.png', 'icons/16.png', 'icons/32.png', 'icons/48.png', 'icons/icon.svg', 'manifest.json', 'read.js', 'save.js', 'settings-values.js', 'settings.css', 'settings.html', 'settings.js', 'sw.js', 'viewer.js'];
+const FILES = ['_locales/en/messages.json', '_locales/ja/messages.json', '_locales/zh_CN/messages.json', 'hook.js', 'icons/128.png', 'icons/16.png', 'icons/32.png', 'icons/48.png', 'icons/icon.svg', 'manifest.json', 'messages.js', 'read.js', 'save.js', 'settings-values.js', 'settings.css', 'settings.html', 'settings.js', 'sw.js', 'viewer.js'];
 if (!same(all, [...FILES].sort())) fail('extension/', `ファイルの一覧が違う: ${all.filter(f => !FILES.includes(f)).concat(FILES.filter(f => !all.includes(f)).map(f => '-' + f))}`);
 
 // 2. 権限は storage だけ。動く場所は x.com だけ。拡張機能のページと裏側は、ブラウザの制限(CSP)で通信できない
@@ -36,10 +37,11 @@ if (/chrome\b/.test(code['hook.js'])) fail('hook.js', '拡張機能の機能に�
 // 5. HTML に、外の読み込みと、その場に書いたスクリプトがない
 const html = read('settings.html'); if (/https?:|\son\w+=|<script(?![^>]*\ssrc="[\w-]+\.js")/.test(html)) fail('settings.html', '外の読み込みか、その場に書いたスクリプトがある');
 
-// 6. 3つの言語で、文言の過不足がない
-const L = Object.fromEntries(['ja', 'en', 'zh_CN'].map(l => [l, JSON.parse(read(`_locales/${l}/messages.json`))])), keys = Object.keys(L.ja), text = Object.values(code).join('\n') + html + read('manifest.json');
-for (const [l, d] of Object.entries(L)) { if (!same(Object.keys(d), keys)) fail(l, '文言の項目が違う'); for (const [k, v] of Object.entries(d)) if (!v.message || !same(Object.keys(v.placeholders || {}).sort(), Object.keys(L.ja[k].placeholders || {}).sort())) fail(l, `${k} の形が違う`); }
-for (const k of keys) if (!new RegExp(`['"]${k}['"]|__MSG_${k}__`).test(text)) fail('_locales', `使っていない文言: ${k}`);
-for (const [, k] of text.matchAll(/(?:msg|getMessage)\('(\w+)'/g)) if (!keys.includes(k)) fail('_locales', `ない文言: ${k}`);
+// 6. 文言: 3つの言語でキーと置換箇所が一致し、コードが参照するキーが存在する。_locales/ には manifest.json が参照する文言だけを置く
+const LANGS = ['ja', 'en', 'zh_CN'], T = vm.runInNewContext(read('messages.js') + ';XT_MESSAGES', {chrome: {i18n: {getUILanguage: () => 'en'}}}), keys = Object.keys(T.ja), holes = t => [...new Set(t.match(/\$\d/g) || [])].sort(), text = Object.entries(code).filter(([f]) => f !== 'messages.js').map(([, c]) => c).join('\n') + html;
+if (!same(Object.keys(T), LANGS)) fail('messages.js', '言語の一覧が違う');
+for (const l of LANGS) { if (!same(Object.keys(T[l]), keys)) fail('messages.js', `${l} のキーが違う`); for (const k of keys) if (!T[l][k] || !same(holes(T[l][k]), holes(T.ja[k]))) fail('messages.js', `${l} の ${k} の置換箇所が違う`); const d = JSON.parse(read(`_locales/${l}/messages.json`)); if (!same(Object.keys(d), ['name', 'description', 'settings']) || d.name.message !== T[l].name) fail('_locales', `${l} の文言が違う`); }
+for (const k of keys) if (!new RegExp(`['"]${k}['"]`).test(text)) fail('messages.js', `使っていない文言: ${k}`);
+for (const [, k] of text.matchAll(/(?:msg\('|data-(?:msg|label)=")(\w+)['"]/g)) if (!keys.includes(k)) fail('messages.js', `ない文言: ${k}`);
 
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); } console.log(`OK: ${FILES.length} files, permissions: storage, site: https://x.com/, no network code`);

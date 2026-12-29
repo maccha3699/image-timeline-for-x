@@ -32,9 +32,9 @@
 
 ## 安装
 
-运行环境为 Google Chrome 123 及以上版本。显示语言为日语、英语和简体中文。未在 Chrome 应用商店发布。不支持自动更新。
+运行环境为 Google Chrome 123 及以上版本。显示语言为日语、英语和简体中文，可在设置画面中选择。未在 Chrome 应用商店发布。不支持自动更新。
 
-1. 从 [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) 下载 `image-timeline-for-x-1.0.2.zip`。
+1. 从 [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) 下载 `image-timeline-for-x-1.1.0.zip`。
 2. 将 ZIP 文件解压到任意文件夹。Chrome 会持续读取该文件夹，安装后请勿删除。
 3. 在 Chrome 中打开 `chrome://extensions`，开启“开发者模式”。
 4. 点击“加载已解压的扩展程序”，选择第 2 步的文件夹。
@@ -60,6 +60,7 @@
 
 | 项目 | 默认值 | 说明 |
 | --- | --- | --- |
+| 显示语言 | 自动 | 从“自动（Chrome 的显示语言）”“日本語”“English”“简体中文”中选择。更改会立即应用到已打开的页面。 |
 | 排列方式 | 横向排列 | “横向排列”使每行图片高度一致。“纵向排列”使各列宽度一致。“正方形”将图片裁剪为正方形。 |
 | 多图帖子 | 逐张显示 | “逐张显示”显示所有图片。“按帖子”显示第 1 张图片和图片数量。 |
 | 作者和正文 | 悬停时 | 显示作者的个人资料图片、名称和正文的条件。从“悬停时”“始终”“不显示”中选择。 |
@@ -110,7 +111,7 @@
 - `manifest.json` 的 Content Security Policy（`connect-src 'none'`）禁止 Service Worker 和设置画面进行通信。该限制不适用于内容脚本。
 - `node scripts/check.mjs` 静态检查权限、目标网站、通信 API 与动态代码执行的使用、对 Cookie 等的引用以及文件构成。该检查基于正则表达式匹配，不能证明不存在漏洞。
 - `node scripts/build.mjs` 支持可重现构建。由相同源代码生成的 ZIP 文件的 SHA-256 与 Releases 的 `SHA256SUMS` 一致。需要 Node.js 22.15 及以上版本。
-- Releases 的 ZIP 文件附有 GitHub Artifact Attestations 的构建来源证明，可用 `gh attestation verify image-timeline-for-x-1.0.2.zip -R maccha3699/image-timeline-for-x` 验证。
+- Releases 的 ZIP 文件附有 GitHub Artifact Attestations 的构建来源证明，可用 `gh attestation verify image-timeline-for-x-1.1.0.zip -R maccha3699/image-timeline-for-x` 验证。
 - 每次推送和拉取请求都会在 GitHub Actions 上运行静态检查、单元测试和 CodeQL。
 
 ## 许可证

@@ -7,7 +7,7 @@
   const icon = (d, w = 2) => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); Object.assign(s.style, {fill: 'none', stroke: 'currentColor', strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round'}); p.setAttribute('d', d); s.append(p); return s; };
   const btn = (cls, label, fn, ...kids) => { const b = el('button', cls, ...kids); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.onclick = fn; return b; };
   const PATH = {back: 'M20 12H5M11 5l-7 7 7 7', down: 'M12 3.500v11.500M7 10.500 12 15.500l5-5M4 15v5h16v-5', check: 'M5.500 12.500l4.300 4.300 8.700-9.300', wait: 'M12 3.500a8.500 8.500 0 1 0 8.500 8.500', grid: 'M4 4h9v7H4zM17 4h3v7h-3zM4 15h4v5H4zM12 15h8v5h-8z', stack: 'M8 8h12v12H8zM4 16V4h12', play: 'M8 5l11 7-11 7z', like: 'M12 19.500S4.500 15 4.500 9.600A4 4 0 0 1 12 7.700a4 4 0 0 1 7.500 1.900C19.500 15 12 19.500 12 19.500z', rt: 'M7 17V7h9M13 4l3 3-3 3M17 7v10H8M11 20l-3-3 3-3', bm: 'M6 4h12v16l-6-4.500L6 20z'};
-  const msg = (k, ...a) => chrome.i18n.getMessage(k, a.map(String)), few = new Intl.NumberFormat(chrome.i18n.getUILanguage(), {notation: 'compact'}), full = n => n.toLocaleString();
+  const {msg} = XT_I18N, few = {format: n => new Intl.NumberFormat(XT_I18N.tag(), {notation: 'compact'}).format(n)}, full = n => n.toLocaleString();
   const BASE = `:host{all:initial}*{box-sizing:border-box;margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}svg{width:20px;height:20px;display:block;flex:none}:focus-visible{outline:2px solid var(--ac,#1d9bf0);outline-offset:2px}`;
   const layer = (name, css, ...kids) => { const host = el('div'), root = host.attachShadow({mode: 'open'}), st = el('style'); host.dataset.xtv = name; st.textContent = BASE + css; root.append(st, ...kids); return host; };
 
@@ -25,8 +25,11 @@
 
   /* ---------- 設定 ---------- */
   let S = {...XT_SETTINGS};
-  chrome.storage.local.get('settings').then(x => { S = {...S, ...x.settings}; fresh(); });
-  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.settings) { S = {...XT_SETTINGS, ...c.settings.newValue}; fresh(); } });
+  chrome.storage.local.get('settings').then(x => { S = {...S, ...x.settings}; words(); fresh(); });
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.settings) { const was = S.lang; S = {...XT_SETTINGS, ...c.settings.newValue}; if (S.lang !== was) words(); fresh(); } });
+
+  /* 表示言語を反映する。入口のボタンは、次の route() で作り直される */
+  function words() { XT_I18N.set(S.lang); entry?.remove(); entry = null; if (!ui) return; const x = ui.v.querySelector('.x'); x.lastChild.textContent = msg('close'); x.title = `${msg('close')} (Esc)`; x.setAttribute('aria-label', x.title); ui.v.setAttribute('aria-label', msg('region')); ui.st = ''; foot('wait'); }
 
   /* ---------- 受け取った投稿。タイムラインごとに、並び順で持つ ---------- */
   const feeds = new Map(), names = new Map(), early = [], net = {limit: null, bad: '', heard: []};
