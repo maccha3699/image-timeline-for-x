@@ -1,4 +1,4 @@
-/* X Media Saver への保存の依頼。渡す形は、X Media Saver が受け取る形に合わせる */
+/* Media Saver for Eagle への保存の依頼。渡す形は、Media Saver for Eagle が受け取る形に合わせる */
 const XTSave = (() => {
   const RELOAD = chrome.i18n.getMessage('reload'), saved = new Map(), asked = new Set(), subs = new Set(), key = (p, m) => p.id + '_' + m.n, who = p => p.user.screen.toLowerCase(), alive = () => !!globalThis.chrome?.runtime?.id;
   const has = (p, m) => !!saved.get(who(p))?.has(key(p, m));

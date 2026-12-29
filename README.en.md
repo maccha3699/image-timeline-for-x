@@ -22,7 +22,7 @@ Sample screen. Images courtesy of NASA, NASA/JPL, NASA/JPL-Caltech, and NASA/JPL
 
 Requirements: Chrome 123 or later and desktop `x.com`. This extension is not published on the Chrome Web Store.
 
-1. Download `image-timeline-for-x-1.0.0.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) and extract it to a permanent folder that you will not delete.
+1. Download `image-timeline-for-x-1.0.1.zip` from [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) and extract it to a permanent folder that you will not delete.
 2. Open `chrome://extensions` and enable Developer mode.
 3. Click "Load unpacked" and select the extracted folder.
 4. Reload any X pages that are already open.
@@ -39,7 +39,7 @@ Updates are not installed automatically. To update, download the new ZIP file fr
 | `B` | Bookmark or undo bookmark |
 | `Enter` | Open post details |
 | `Esc` | Close the image list |
-| `D` | Save (usable only when a compatible save extension is installed; that extension has not been released yet) |
+| `D` | Save (only when [Media Saver for Eagle](https://github.com/maccha3699/media-saver-for-eagle) is installed) |
 
 ## Settings
 
@@ -61,7 +61,7 @@ Click the extension icon in the browser toolbar to change the following options:
 | Host access | `https://x.com/` only | Runs only on X |
 | External servers, analytics, ads | None | Does not communicate with its own server, collect usage data, or include ads or analytics |
 
-Within the X page, `extension/hook.js` wraps the page's `fetch` and `XMLHttpRequest` to read a copy of the timeline data received by X without modifying arguments or responses. The data is neither stored nor sent anywhere. Only if a compatible saver extension is installed, information about a post you choose with `D` or the save button is passed to that extension. Cookies, passwords, and direct messages are not read.
+Within the X page, `extension/hook.js` wraps the page's `fetch` and `XMLHttpRequest` to read a copy of the timeline data received by X without modifying arguments or responses. The data is neither stored nor sent anywhere. Only if Media Saver for Eagle is installed, information about a post you choose with `D` or the save button is passed to that extension. Cookies, passwords, and direct messages are not read.
 
 All network requests go only to X (`x.com` and `twimg.com`) and occur in the following situations:
 
@@ -78,7 +78,7 @@ All network requests go only to X (`x.com` and `twimg.com`) and occur in the fol
 2. For the background script (`sw.js`) and the settings screen, Chrome blocks network connections via `connect-src 'none'` in the Content Security Policy of `manifest.json`. This restriction does not apply to scripts running on `x.com` pages.
 3. `node scripts/check.mjs` checks whether permissions, host patterns, patterns used for network communication or dynamic code execution, references to data such as cookies, and the file list remain within the expected scope. Because this check searches for predefined string patterns, it is not proof that no risks exist.
 4. `node scripts/build.mjs` builds an identical ZIP from the same source using only Node.js 22.15 or later. You can compare the SHA-256 hash of a locally built ZIP against `SHA256SUMS` in Releases.
-5. Release ZIPs include an attestation proving which commit GitHub Actions built them from, which can be verified with `gh attestation verify image-timeline-for-x-1.0.0.zip -R maccha3699/image-timeline-for-x`.
+5. Release ZIPs include an attestation proving which commit GitHub Actions built them from, which can be verified with `gh attestation verify image-timeline-for-x-1.0.1.zip -R maccha3699/image-timeline-for-x`.
 6. Every change runs the check above, tests, and CodeQL on GitHub Actions.
 
 ## Limitations and Notes

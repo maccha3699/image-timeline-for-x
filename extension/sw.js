@@ -1,6 +1,6 @@
-/* 保存の依頼と、保存済みかどうかの問い合わせを、保存用の別の拡張機能 X Media Saver に渡す。
-   ダウンロード、記録、Eagle への登録は X Media Saver が行う。この番号は、X Media Saver を読み込むフォルダの場所で決まる */
-const SAVER = 'pldagddphhnhonofcegaogmhadhelfgi';
+/* 保存の依頼と、保存済みかどうかの問い合わせを、保存用の拡張機能 Media Saver for Eagle に渡す。
+   ダウンロード、記録、Eagle への登録は、そちらが行う。番号は、そちらの manifest.json の key で固定されている */
+const SAVER = 'hoidebplbaamidgjpjodfficoefdcolf';
 chrome.runtime.onConnect.addListener(page => {
   if (page.name !== 'save') return; const out = chrome.runtime.connect(SAVER, {name: 'save'}), tell = m => { try { page.postMessage(m); } catch {} };
   page.onMessage.addListener(m => { try { out.postMessage(m); } catch {} }); page.onDisconnect.addListener(() => out.disconnect());

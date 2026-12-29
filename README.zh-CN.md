@@ -22,7 +22,7 @@
 
 本扩展程序未上架 Chrome 应用商店，需要手动加载，且不会自动更新。支持 Chrome 123 及以上版本及电脑版 `x.com`。
 
-1. 从 [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) 页面下载 `image-timeline-for-x-1.0.0.zip`，并解压到不会删除的位置。
+1. 从 [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) 页面下载 `image-timeline-for-x-1.0.1.zip`，并解压到不会删除的位置。
 2. 在浏览器地址栏打开 `chrome://extensions`，开启右上角的“开发者模式”。
 3. 点击“加载已解压的扩展程序”，选择刚才解压出来的文件夹。
 4. 如果此前已打开 X 页面，请刷新该页面。
@@ -38,7 +38,7 @@
 | `B` | 书签（再次按下取消） |
 | `Enter` | 打开帖子详情 |
 | `Esc` | 关闭图片列表 |
-| `D` | 保存（仅在安装配套的保存用扩展程序时可用；该扩展程序尚未公开） |
+| `D` | 保存（仅在安装 [Eagle 媒体保存](https://github.com/maccha3699/media-saver-for-eagle)时可用） |
 
 ## 设置
 
@@ -60,7 +60,7 @@
 | 运行范围 | 仅 `https://x.com/` |
 | 外部服务器与统计 | 不与任何自有服务器通信，不收集使用情况，无广告，无统计分析 |
 | 页面数据读取方式 | 通过 `extension/hook.js` 包装页面的 `fetch` 与 `XMLHttpRequest`，在页面内读取 X 页面接收到的时间线数据副本，不修改请求参数与响应内容 |
-| 数据保存与隐私边界 | 读取的数据不保存、不向外发送；仅在安装了保存用扩展程序时，才会把用 `D` 键或保存按钮选中的帖子信息交给该扩展程序；不读取 Cookie、密码和私信 |
+| 数据保存与隐私边界 | 读取的数据不保存、不向外发送；仅在安装了 Eagle 媒体保存时，才会把用 `D` 键或保存按钮选中的帖子信息交给该扩展程序；不读取 Cookie、密码和私信 |
 | 通信对象 | 仅限 X（`x.com` 与 `twimg.com`） |
 | 触发通信的时机 | 加载图片列表中的图片时；为加载后续内容而在后台滚动 X 页面时（由 X 发起加载）；鼠标在图片上悬停满 0.2 秒触发 X 预加载帖子时（可在设置中关闭）；点击喜欢、转帖、书签按钮时 |
 | 通信抑制与限流 | 打开图片列表期间停止后台 X 页面的图片与视频加载；X 通信剩余次数为 5 次或以下时停止继续加载 |
@@ -71,7 +71,7 @@
 2. 扩展程序的后台脚本（`sw.js`）和设置页面通过 `manifest.json` 中 Content Security Policy 的 `connect-src 'none'` 规则，由 Chrome 阻止网络通信。在 `x.com` 页面中运行的脚本不受此限制约束。
 3. 执行 `node scripts/check.mjs` 可检查权限、运行范围、用于网络通信或动态执行代码的写法、对 Cookie 等内容的引用以及文件列表是否超出既定范围。该脚本通过字符串查找特定写法，不能证明不存在一切风险。
 4. 执行 `node scripts/build.mjs` 可从同一份源码生成相同的 ZIP 文件（仅需 Node.js 22.15 及以上版本）。可将本地生成的 ZIP 文件的 SHA-256 值与 Releases 中的 `SHA256SUMS` 进行比对。
-5. Releases 中的 ZIP 文件附有 GitHub Actions 生成的构建来源证明，记录了构建所对应的提交。可通过 `gh attestation verify image-timeline-for-x-1.0.0.zip -R maccha3699/image-timeline-for-x` 进行验证。
+5. Releases 中的 ZIP 文件附有 GitHub Actions 生成的构建来源证明，记录了构建所对应的提交。可通过 `gh attestation verify image-timeline-for-x-1.0.1.zip -R maccha3699/image-timeline-for-x` 进行验证。
 6. 每次代码变更时，GitHub Actions 都会自动运行上述检查、测试与 CodeQL。
 
 ## 限制与注意事项

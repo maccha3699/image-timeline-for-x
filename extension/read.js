@@ -1,5 +1,5 @@
 /* タイムラインのデータから、並び順のまま投稿を取り出す。形が変わったら、直すのはこのファイルだけ。
-   media()、user()、post() は 自作の別の拡張機能(X Media Saver)から写した。
+   media()、user()、post() は 自作の別の拡張機能(Media Saver for Eagle)から写した。
    写していないもの: 並び順、リポスト、引用、広告の見分け。元のファイルは、投稿を並び順なしで集める */
 const XTRead = (() => {
   const num = (...v) => v.find(x => Number.isFinite(x)) ?? null, str = (...v) => v.find(x => typeof x === 'string' && x) ?? '';

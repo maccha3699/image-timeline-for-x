@@ -20,7 +20,7 @@ PC版の x.com のホームで、投稿の画像だけを並べた一覧を開�
 
 Chrome 123 以降が必要です。画面は日本語、英語、簡体字中国語で表示されます。
 
-1. [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) から `image-timeline-for-x-1.0.0.zip` を取得し、消さない場所に展開します。
+1. [Releases](https://github.com/maccha3699/image-timeline-for-x/releases) から `image-timeline-for-x-1.0.1.zip` を取得し、消さない場所に展開します。
 2. `chrome://extensions` を開き、デベロッパーモードを有効にします。
 3. 「パッケージ化されていない拡張機能を読み込む」を押し、展開したフォルダを選びます。
 4. X のページをすでに開いている場合は、ページを再読み込みします。
@@ -37,7 +37,7 @@ Chrome ウェブストアには出していません。自動では更新され�
 | `B` | ブックマーク |
 | `Enter` | 投稿の詳細 |
 | `Esc` | 閉じる |
-| `D` | 保存。対応する保存用の拡張機能がある場合だけ使えます。その拡張機能はまだ公開していません |
+| `D` | 保存。[メディア保存 for Eagle](https://github.com/maccha3699/media-saver-for-eagle) を入れている場合だけ使えます |
 
 ## 設定
 
@@ -59,7 +59,7 @@ Chrome ウェブストアには出していません。自動では更新され�
 | 動く場所 | `https://x.com/` だけです。 |
 | 独自のサーバーとの通信 | ありません。利用状況の収集、広告、解析もありません。 |
 | 読み取るデータ | X のページが受け取ったタイムラインのデータの写しを、ページの中で読みます。そのために、ページの `fetch` と `XMLHttpRequest` を `extension/hook.js` で包みます。引数と応答は変えません。 |
-| 読み取ったデータの扱い | 保存せず、外に送りません。保存用の拡張機能がある場合だけ、`D` か保存ボタンで選んだ投稿の情報をその拡張機能に渡します。 |
+| 読み取ったデータの扱い | 保存せず、外に送りません。メディア保存 for Eagle を入れている場合だけ、`D` か保存ボタンで選んだ投稿の情報をその拡張機能に渡します。 |
 | 読み取らないもの | Cookie、パスワード、ダイレクトメッセージ |
 
 通信の相手は X（x.com と twimg.com）だけです。通信は次のときに起きます。
@@ -82,7 +82,7 @@ Chrome ウェブストアには出していません。自動では更新され�
 5. Releases の ZIP には、GitHub Actions がどのコミットから作ったかの証明が付きます。次のコマンドで確かめられます。
 
    ```sh
-   gh attestation verify image-timeline-for-x-1.0.0.zip -R maccha3699/image-timeline-for-x
+   gh attestation verify image-timeline-for-x-1.0.1.zip -R maccha3699/image-timeline-for-x
    ```
 
 6. 変更のたびに、上の検査、テスト、CodeQL を GitHub Actions で実行します。
