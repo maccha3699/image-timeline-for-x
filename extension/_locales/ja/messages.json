@@ -1,0 +1,198 @@
+{
+  "name": {
+    "message": "画像タイムライン for X"
+  },
+  "description": {
+    "message": "Xのホームのタイムラインを、画像だけの一覧で表示します。非公式の拡張機能です。"
+  },
+  "open": {
+    "message": "画像だけ表示"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "region": {
+    "message": "画像だけのタイムライン"
+  },
+  "profileOf": {
+    "message": "@$p1$のプロフィール",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "postOf": {
+    "message": "$p1$の投稿",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "like": {
+    "message": "いいね"
+  },
+  "rt": {
+    "message": "リポスト"
+  },
+  "bm": {
+    "message": "ブックマーク"
+  },
+  "undo": {
+    "message": "$p1$を取り消す",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "actFailed": {
+    "message": "$p1$ができませんでした。$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "noPost": {
+    "message": "Xの画面で投稿が見つかりませんでした"
+  },
+  "noButton": {
+    "message": "Xのボタンが見つかりませんでした"
+  },
+  "noMenu": {
+    "message": "Xのメニューが見つかりませんでした"
+  },
+  "refused": {
+    "message": "Xに断られたか、応答がありませんでした"
+  },
+  "saving": {
+    "message": "保存中"
+  },
+  "saved": {
+    "message": "保存済み"
+  },
+  "saveRetry": {
+    "message": "保存に失敗。押すと再試行"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveMany": {
+    "message": "$p1$枚を保存",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "保存できませんでした。$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "interrupted": {
+    "message": "中断"
+  },
+  "reload": {
+    "message": "拡張機能が更新されました。ページを再読み込みしてください"
+  },
+  "noSaver": {
+    "message": "保存用の拡張機能につながりません"
+  },
+  "more": {
+    "message": "続きを読み込む"
+  },
+  "limited": {
+    "message": "Xの制限で中断。$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeAt": {
+    "message": "$p1$に再開できます",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "badShape": {
+    "message": "Xのデータの形が変わり、読めませんでした"
+  },
+  "badLoad": {
+    "message": "読み込めませんでした"
+  },
+  "settings": {
+    "message": "表示の設定"
+  },
+  "layout": {
+    "message": "並べ方"
+  },
+  "rows": {
+    "message": "横に並べる"
+  },
+  "cols": {
+    "message": "縦に詰める"
+  },
+  "square": {
+    "message": "正方形"
+  },
+  "unit": {
+    "message": "複数枚の投稿"
+  },
+  "unitImage": {
+    "message": "1枚ずつ"
+  },
+  "unitPost": {
+    "message": "投稿ごと"
+  },
+  "info": {
+    "message": "投稿者と本文"
+  },
+  "hover": {
+    "message": "乗せたとき"
+  },
+  "always": {
+    "message": "いつも"
+  },
+  "none": {
+    "message": "なし"
+  },
+  "size": {
+    "message": "大きさ"
+  },
+  "include": {
+    "message": "一覧に出すもの"
+  },
+  "video": {
+    "message": "動画"
+  },
+  "reposts": {
+    "message": "リポスト"
+  },
+  "quotes": {
+    "message": "引用元の画像"
+  },
+  "overlay": {
+    "message": "画像に重ねるもの"
+  },
+  "numbers": {
+    "message": "同じ投稿の番号"
+  },
+  "network": {
+    "message": "通信"
+  },
+  "early": {
+    "message": "乗せた投稿を先に読み込む"
+  }
+}

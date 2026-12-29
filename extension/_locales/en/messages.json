@@ -1,0 +1,198 @@
+{
+  "name": {
+    "message": "Image Timeline for X"
+  },
+  "description": {
+    "message": "Shows your X home timeline as an image-only grid. Unofficial extension."
+  },
+  "open": {
+    "message": "Images only"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "region": {
+    "message": "Image-only timeline"
+  },
+  "profileOf": {
+    "message": "@$p1$'s profile",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "postOf": {
+    "message": "Post by $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "like": {
+    "message": "Like"
+  },
+  "rt": {
+    "message": "Repost"
+  },
+  "bm": {
+    "message": "Bookmark"
+  },
+  "undo": {
+    "message": "Undo: $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "actFailed": {
+    "message": "Could not complete \"$p1$\". $p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "noPost": {
+    "message": "The post was not found on the X page"
+  },
+  "noButton": {
+    "message": "The button was not found on the X page"
+  },
+  "noMenu": {
+    "message": "The menu was not found on the X page"
+  },
+  "refused": {
+    "message": "X refused the request or did not respond"
+  },
+  "saving": {
+    "message": "Saving"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "saveRetry": {
+    "message": "Save failed. Click to retry"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saveMany": {
+    "message": "Save $p1$ images",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "Could not save. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "interrupted": {
+    "message": "Interrupted"
+  },
+  "reload": {
+    "message": "The extension was updated. Reload the page"
+  },
+  "noSaver": {
+    "message": "Cannot connect to the saver extension"
+  },
+  "more": {
+    "message": "Load more"
+  },
+  "limited": {
+    "message": "Paused by the X rate limit. $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeAt": {
+    "message": "You can resume at $p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "badShape": {
+    "message": "X changed its data format, so it could not be read"
+  },
+  "badLoad": {
+    "message": "Could not load"
+  },
+  "settings": {
+    "message": "Display settings"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "rows": {
+    "message": "Rows"
+  },
+  "cols": {
+    "message": "Columns"
+  },
+  "square": {
+    "message": "Squares"
+  },
+  "unit": {
+    "message": "Multi-image posts"
+  },
+  "unitImage": {
+    "message": "Each image"
+  },
+  "unitPost": {
+    "message": "By post"
+  },
+  "info": {
+    "message": "Author and text"
+  },
+  "hover": {
+    "message": "On hover"
+  },
+  "always": {
+    "message": "Always"
+  },
+  "none": {
+    "message": "Never"
+  },
+  "size": {
+    "message": "Size"
+  },
+  "include": {
+    "message": "Include"
+  },
+  "video": {
+    "message": "Videos"
+  },
+  "reposts": {
+    "message": "Reposts"
+  },
+  "quotes": {
+    "message": "Images in quoted posts"
+  },
+  "overlay": {
+    "message": "Show on images"
+  },
+  "numbers": {
+    "message": "Image number within a post"
+  },
+  "network": {
+    "message": "Network"
+  },
+  "early": {
+    "message": "Preload posts on hover"
+  }
+}

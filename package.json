@@ -1,0 +1,8 @@
+{
+  "name": "image-timeline-for-x",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.15" },
+  "scripts": { "check": "node scripts/check.mjs", "test": "node --test test/*.test.mjs", "build": "node scripts/build.mjs" }
+}

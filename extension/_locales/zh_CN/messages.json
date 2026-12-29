@@ -1,0 +1,198 @@
+{
+  "name": {
+    "message": "图片时间线 for X"
+  },
+  "description": {
+    "message": "将 X 的首页时间线显示为仅含图片的列表。非官方扩展程序。"
+  },
+  "open": {
+    "message": "仅显示图片"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "region": {
+    "message": "仅含图片的时间线"
+  },
+  "profileOf": {
+    "message": "@$p1$ 的个人资料",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "postOf": {
+    "message": "$p1$ 的帖子",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "like": {
+    "message": "喜欢"
+  },
+  "rt": {
+    "message": "转帖"
+  },
+  "bm": {
+    "message": "书签"
+  },
+  "undo": {
+    "message": "取消$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "actFailed": {
+    "message": "无法完成“$p1$”。$p2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "noPost": {
+    "message": "在 X 页面中找不到该帖子"
+  },
+  "noButton": {
+    "message": "在 X 页面中找不到该按钮"
+  },
+  "noMenu": {
+    "message": "在 X 页面中找不到该菜单"
+  },
+  "refused": {
+    "message": "X 拒绝了请求或没有响应"
+  },
+  "saving": {
+    "message": "正在保存"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "saveRetry": {
+    "message": "保存失败。点击重试"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saveMany": {
+    "message": "保存 $p1$ 张",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "无法保存。$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "interrupted": {
+    "message": "已中断"
+  },
+  "reload": {
+    "message": "扩展程序已更新。请重新加载页面"
+  },
+  "noSaver": {
+    "message": "无法连接到保存用扩展程序"
+  },
+  "more": {
+    "message": "加载更多"
+  },
+  "limited": {
+    "message": "因 X 的限制而暂停。$p1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeAt": {
+    "message": "可在 $p1$ 继续",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "badShape": {
+    "message": "X 更改了数据格式，无法读取"
+  },
+  "badLoad": {
+    "message": "无法加载"
+  },
+  "settings": {
+    "message": "显示设置"
+  },
+  "layout": {
+    "message": "排列方式"
+  },
+  "rows": {
+    "message": "横向排列"
+  },
+  "cols": {
+    "message": "纵向排列"
+  },
+  "square": {
+    "message": "正方形"
+  },
+  "unit": {
+    "message": "多图帖子"
+  },
+  "unitImage": {
+    "message": "逐张显示"
+  },
+  "unitPost": {
+    "message": "按帖子"
+  },
+  "info": {
+    "message": "作者和正文"
+  },
+  "hover": {
+    "message": "悬停时"
+  },
+  "always": {
+    "message": "始终"
+  },
+  "none": {
+    "message": "不显示"
+  },
+  "size": {
+    "message": "大小"
+  },
+  "include": {
+    "message": "列表内容"
+  },
+  "video": {
+    "message": "视频"
+  },
+  "reposts": {
+    "message": "转帖"
+  },
+  "quotes": {
+    "message": "被引用帖子的图片"
+  },
+  "overlay": {
+    "message": "图片上显示"
+  },
+  "numbers": {
+    "message": "同一帖子的图片编号"
+  },
+  "network": {
+    "message": "网络"
+  },
+  "early": {
+    "message": "悬停时预加载帖子"
+  }
+}

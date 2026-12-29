@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "short_name": "__MSG_name__",
+  "version": "1.0.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "123",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5RCDco0qB88kaL5GXfsMIwSPWrpaBjLR5XGH+Nk625wotyd9cN0zUEK44opoDaU16twBTr2Bq0RntXc5qpggd8DAntRBRGUtDTU8YdHRATuW9cixvXuu7V65NKEUbAlAv3bDx+z2WgrFnNA97mJVZrei9LVEyC2wCCgGM4LPOAa4mNeYvW3QJlgSIQF5wTZEkLV83zVYr64+zfIfdHGcKE3gL4H7kC2MU31AbCtzthO9vI2nuxUGNLzSwJOJqZRL8e0ySYAYX2Cbxvh10W1ScQn9h8CWLUEkQf5HlzEH4WLfCJHjciZuaXGSMCbKhaM2cLUxL1M0uH/sEF4lP6tNnwIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "__MSG_settings__",
+    "default_popup": "settings.html"
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "settings-values.js",
+        "read.js",
+        "save.js",
+        "viewer.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
