@@ -36,14 +36,22 @@
   const tabs = () => HOME.test(location.pathname) ? [...main()?.querySelectorAll('[role="tablist"] [role="tab"]') || []] : [], chosen = () => tabs().find(t => t.getAttribute('aria-selected') === 'true');
   /* 同じ文字が2回入っているタブがある。太字にしたときの幅を取るためのもの */
   const label = t => { const s = t.textContent.trim(), h = s.length / 2; return s.slice(0, h) === s.slice(h) ? s.slice(0, h) : s; };
-  const idOf = t => tabs().indexOf(t) + ':' + label(t), feed = id => { if (!feeds.has(id)) feeds.set(id, new Map()); return feeds.get(id); };
-  /* どのタブのデータかは、初めて届いたときに開いていたタブで決める。タブが画面に出る前に届いた分は、出てから入れる */
-  function sort() { const t = chosen(); if (!t) return false; for (const {key, L} of early.splice(0)) { if (key && !names.has(key)) names.set(key, idOf(t)); const F = feed(names.get(key) ?? idOf(t)); for (const x of L) { const k = x.at + '_' + x.post.id; F.set(k, x); } } return true; }
+  /* タブの値は hook.js に聞く。答えは、dispatchEvent が戻る前に届く。値を読めない以前の画面では、1番目を「おすすめ」、2番目を「フォロー中」とし、ほかは位置と名前で区別する */
+  let ids = []; document.addEventListener('xtv:ids', e => { ids = JSON.parse(e.detail); });
+  const raw = i => { document.dispatchEvent(new CustomEvent('xtv:tabs')); return ids[i] || ['for-you', 'following'][i] || i + ':' + label(tabs()[i]); }, idOf = t => { const id = raw(tabs().indexOf(t)); return names.get(id) ?? id; }, feed = id => { if (!feeds.has(id)) feeds.set(id, new Map()); return feeds.get(id); };
+  const add = (id, L) => { const F = feed(id); for (const x of L) F.set(x.at + '_' + x.post.id, x); };
+  /* どのタブのデータかは、通信の内容で決まる(hook.js の name)。選択中のタブでは決めない。応答を待つ間にタブを移ることや、リストのページで届くことがあるため。
+     値を読めないタブで始まった通信だけは、そのタブの値として覚える */
+  function learn(key, tab) { if (!/^(list|tag):/.test(key) || !tabs()[tab]) return; const id = raw(tab); if (/^\d+:/.test(id) && !names.has(id) && ![...names.values()].includes(key)) names.set(id, key); }
+  /* ページに埋め込まれた最初の1回分は、選択中のタブに入れる。タブが画面に出る前に届いた分は、出てから入れる */
+  function sort() { const t = chosen(); if (t) for (const L of early.splice(0)) add(idOf(t), L); }
   document.addEventListener('xtv:data', e => {
     const d = JSON.parse(e.detail); if (d.left != null) net.limit = {left: d.left, reset: d.reset}; net.bad = d.status === 200 ? '' : d.status === 429 ? 'limit' : 'net';
-    if (d.status === 200) try { early.push({key: d.key, L: XTRead.items(d.body)}); sort(); } catch (x) { net.bad = 'shape'; console.warn('[X Timeline Viewer]', x); }
+    if (d.status === 200) try { const L = XTRead.items(d.body); if (d.key) { learn(d.key, d.tab); add(d.key, L); } else if (HOME.test(location.pathname) || d.body.includes('home_timeline_urt')) { early.push(L); sort(); } } catch (x) { net.bad = 'shape'; console.warn('[X Timeline Viewer]', x); }
     net.heard.splice(0).forEach(f => f()); if (ui) redraw();
   });
+  /* 別のタブでアカウントが切り替わったら、前のアカウントの投稿と、いいねなどの状態を捨てる */
+  document.addEventListener('xtv:account', () => { feeds.clear(); acts.clear(); early.length = 0; net.limit = null; net.bad = ''; if (!ui) return; ui.items = []; ui.pulls = 0; redraw(true); });
   /* 設定に合わせて、並べる画像を選ぶ。同じ投稿は1回だけ出す */
   function list() {
     const t = chosen(), L = t ? [...feed(idOf(t)).values()].sort((a, b) => a.at < b.at ? 1 : a.at > b.at ? -1 : 0) : ui?.items || [], seen = new Set(), R = []; if (ui) ui.items = L; const pick = p => p?.media.filter(m => S.video || !m.video) || [];

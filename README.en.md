@@ -91,6 +91,7 @@ Click the extension icon in the Chrome toolbar to display the settings.
 | How data is obtained | `extension/hook.js` wraps the page's `window.fetch` and `XMLHttpRequest`, and reads clones of the timeline's GraphQL responses. Request arguments and responses are not modified. |
 | Storage of obtained data | Held only in the page's memory. Not written to storage. |
 | Transmission | Nothing is sent to the developer's servers, no usage data is collected, and no ads are displayed. Only if "Save from X and pixiv to Eagle" is installed, information about a post you choose to save is sent to that extension. |
+| Notification between tabs | When you switch accounts or log out on X, other x.com tabs open in the same browser are notified through `BroadcastChannel` and discard the posts they hold. The notification contains no account information. |
 | Data not read | Cookies, passwords, and direct messages |
 
 ### When requests are sent
